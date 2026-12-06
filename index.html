@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KAAM-SETU connects India's skilled local workers with digital identity, verified portfolios, QR Pehchaan cards, and meaningful local work.">
+  <title>KAAM-SETU | Har Hunar Ki Pehchaan. Har Worker Ko Kaam.</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" data-view="home">
+      <span class="brand-mark">K</span>
+      <span>KAAM<span class="brand-accent">-SETU</span><small data-i18n="tagline">Every skill matters</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    <nav id="mainNav">
+      <button class="nav-link active" data-view="home" data-i18n="nav_home">Home</button>
+      <button class="nav-link" data-view="workers" data-i18n="nav_workers">Find workers</button>
+      <button class="nav-link" data-view="jobs" data-i18n="nav_jobs">Find jobs</button>
+      <button class="nav-link" data-view="post-job" data-i18n="nav_post">Post a job</button>
+      <button class="nav-link" data-view="dashboard" data-i18n="nav_dashboard">Dashboard</button>
+    </nav>
+    <div class="top-actions">
+      <select id="langSelect" class="lang-select" aria-label="Select language">
+        <option value="en">EN</option>
+        <option value="hi">हिन्दी</option>
+        <option value="mr">मराठी</option>
+      </select>
+      <span id="userLabel" class="user-label">Guest</span>
+      <button class="btn btn-outline btn-small" id="authButton" data-i18n="btn_login">Login / Join</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="view active" id="view-home">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow" data-i18n="hero_eyebrow">A digital identity for every skilled worker</span>
+          <h1 data-i18n-html="hero_title">Your skill deserves<br><span>to be seen.</span></h1>
+          <p data-i18n="hero_desc">Discover trusted local professionals, showcase real before-and-after work, carry a scannable QR Pehchaan card, and connect with verified local opportunities.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-view="workers"><span data-i18n="hero_cta_find">Find a skilled worker</span> <span>→</span></button>
+            <button class="btn btn-light" data-view="register" data-i18n="hero_cta_create">Create worker profile</button>
+          </div>
+          <div class="hero-proof">
+            <span class="proof-icon">✓</span> <span data-i18n="proof_1">Before & after portfolios</span>
+            <span class="proof-icon">✓</span> <span data-i18n="proof_2">Smart AI skill matching</span>
+            <span class="proof-icon">✓</span> <span data-i18n="proof_3">Printable QR Pehchaan ID</span>
+          </div>
+        </div>
+        <div class="hero-art">
+          <div class="hero-orbit orbit-one"></div>
+          <div class="hero-orbit orbit-two"></div>
+          <div class="hero-card card-worker">
+            <div class="avatar avatar-large">RP</div>
+            <div>
+              <b>Ramesh Patil</b>
+              <small>Electrician · Pune · 8 yrs</small>
+              <span class="verified">✓ ID & Work Verified · KS-MH-1042</span>
+            </div>
+            <span class="card-star">★ 4.9</span>
+          </div>
+          <div class="tool-emoji">🛠️</div>
+          <div class="hero-stat">
+            <b>One QR Identity.</b>
+            <span>Lifetime work reputation.</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="impact-strip container" id="impactStrip" aria-label="Platform metrics"></section>
+
+      <section class="section container">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow" data-i18n="how_eyebrow">How it works</span>
+            <h2 data-i18n="how_title">Work should find talent.</h2>
+          </div>
+          <p data-i18n="how_desc">A trusted digital bridge between skilled local workers and homeowners, contractors, and businesses.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon peach">🪪</div>
+            <h3 data-i18n="feat_1_title">Digital Pehchaan & QR ID</h3>
+            <p data-i18n="feat_1_desc">Every worker gets a unique Worker ID and printable QR card that opens their verified profile and work history anywhere.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon lavender">📸</div>
+            <h3 data-i18n="feat_2_title">Before & After Portfolios</h3>
+            <p data-i18n="feat_2_desc">Showcase real project photos, before-and-after transformations, and verified customer reviews instead of relying only on word of mouth.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon mint">✨</div>
+            <h3 data-i18n="feat_3_title">Smart AI & Voice Discovery</h3>
+            <p data-i18n="feat_3_desc">Describe what you need in plain language or voice in English, Hindi, or Marathi to instantly match with qualified local talent.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section container featured-section">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Verified local craftspeople</span>
+            <h2>Featured Worker Portfolios</h2>
+          </div>
+          <button class="btn btn-outline btn-small" data-view="workers">Browse all workers →</button>
+        </div>
+        <div class="worker-grid" id="homeFeaturedWorkers"></div>
+      </section>
+
+      <section class="cta container">
+        <div>
+          <span class="eyebrow" data-i18n="cta_eyebrow">Ready to get started?</span>
+          <h2 data-i18n="cta_title">Every skill has a story. Let yours be discovered.</h2>
+        </div>
+        <button class="btn btn-primary" data-view="register" data-i18n="cta_btn">Join KAAM-SETU →</button>
+      </section>
+    </section>
+
+    <section class="view container page-view" id="view-workers">
+      <div class="page-heading">
+        <div>
+          <span class="eyebrow" data-i18n="workers_eyebrow">Discover local talent</span>
+          <h1 data-i18n="workers_title">Find skilled workers</h1>
+          <p data-i18n="workers_desc">Search verified profiles, compare before-and-after portfolios, or describe your requirement for smart matching.</p>
+        </div>
+      </div>
+
+      <div class="smart-match-box">
+        <div class="smart-match-header">
+          <span class="badge-ai">✨ AI Smart Match</span>
+          <small>Describe your problem naturally (e.g. "Bathroom pipe leaking and need tiling in Pune")</small>
+        </div>
+        <div class="smart-match-controls">
+          <input id="smartMatchInput" type="search" placeholder="Describe your work requirement or speak...">
+          <button class="btn btn-light btn-icon" id="voiceSmartBtn" type="button" title="Speak requirement">🎙️</button>
+          <button class="btn btn-primary" id="smartMatchBtn" type="button">Match Workers</button>
+          <button class="btn btn-outline hidden" id="clearSmartMatchBtn" type="button">Reset</button>
+        </div>
+        <div id="smartMatchSummary" class="smart-match-summary hidden"></div>
+      </div>
+
+      <div class="filter-bar filter-bar-workers">
+        <input id="workerSearch" type="search" placeholder="Search name, skill, Worker ID...">
+        <select id="workerProfession">
+          <option value="">All professions</option>
+          <option>Electrician</option>
+          <option>Plumber</option>
+          <option>Carpenter</option>
+          <option>Painter</option>
+          <option>Mason</option>
+          <option>Welder</option>
+          <option>Furniture Craftsman</option>
+          <option>Other</option>
+        </select>
+        <input id="workerLocation" placeholder="Location (e.g. Pune)">
+        <select id="workerAvailability">
+          <option value="">Any availability</option>
+          <option>Available</option>
+          <option>Weekends only</option>
+          <option>Busy</option>
+        </select>
+        <select id="workerMinExp">
+          <option value="0">Any experience</option>
+          <option value="2">2+ years</option>
+          <option value="5">5+ years</option>
+          <option value="8">8+ years</option>
+        </select>
+        <button class="btn btn-primary" id="workerSearchBtn">Search</button>
+      </div>
+
+      <div class="toolbar-row">
+        <div class="result-note" id="workerCount"></div>
+        <div id="compareBar" class="compare-bar hidden">
+          <span id="compareCountText">0 selected for comparison</span>
+          <button class="btn btn-primary btn-small" id="openCompareBtn" type="button">Compare Workers</button>
+          <button class="btn btn-light btn-small" id="clearCompareBtn" type="button">Clear</button>
+        </div>
+      </div>
+
+      <div class="worker-grid" id="workerGrid"></div>
+    </section>
+
+    <section class="view container page-view" id="view-jobs">
+      <div class="page-heading">
+        <div>
+          <span class="eyebrow" data-i18n="jobs_eyebrow">Opportunities near you</span>
+          <h1 data-i18n="jobs_title">Find work that fits</h1>
+          <p data-i18n="jobs_desc">Explore verified local jobs, view skill matches, and apply directly with your digital worker profile.</p>
+        </div>
+        <button class="btn btn-primary" data-view="post-job">+ Post a job</button>
+      </div>
+      <div class="filter-bar">
+        <input id="jobSearch" type="search" placeholder="Search job title or skill">
+        <select id="jobProfession">
+          <option value="">All skills</option>
+          <option>Electrician</option>
+          <option>Plumber</option>
+          <option>Carpenter</option>
+          <option>Painter</option>
+          <option>Mason</option>
+          <option>Welder</option>
+          <option>Furniture Craftsman</option>
+          <option>Other</option>
+        </select>
+        <input id="jobLocation" placeholder="Location">
+        <button class="btn btn-primary" id="jobSearchBtn">Search</button>
+      </div>
+      <div class="result-note" id="jobCount"></div>
+      <div id="jobList" class="job-list"></div>
+    </section>
+
+    <section class="view container page-view narrow" id="view-post-job">
+      <div class="page-heading">
+        <div>
+          <span class="eyebrow" data-i18n="post_eyebrow">Hire local talent</span>
+          <h1 data-i18n="post_title">Post a job</h1>
+          <p data-i18n="post_desc">Tell workers what you need. Clear details help matching workers apply faster.</p>
+        </div>
+      </div>
+      <form id="jobForm" class="form-card">
+        <label>Job title
+          <input name="title" required placeholder="e.g. Electrician needed for 2BHK home rewiring">
+        </label>
+        <div class="form-row">
+          <label>Required profession
+            <select name="profession" required>
+              <option value="">Choose a skill</option>
+              <option>Electrician</option>
+              <option>Plumber</option>
+              <option>Carpenter</option>
+              <option>Painter</option>
+              <option>Mason</option>
+              <option>Welder</option>
+              <option>Furniture Craftsman</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>Location
+            <input name="location" required placeholder="e.g. Pune, Baner">
+          </label>
+        </div>
+        <div class="form-row">
+          <label>Budget (₹)
+            <input name="budget" type="number" min="0" placeholder="e.g. 3500">
+          </label>
+          <label>Duration
+            <input name="duration" placeholder="e.g. 2 days">
+          </label>
+        </div>
+        <div class="form-row">
+          <label>Work type
+            <select name="workType">
+              <option>Project Contract</option>
+              <option>Daily Wage</option>
+              <option>Urgent Repair</option>
+            </select>
+          </label>
+          <label>Required skills (comma separated)
+            <input name="skills" placeholder="e.g. MCB board, concealed wiring">
+          </label>
+        </div>
+        <label>
+          <span class="label-inline">Work description <button type="button" class="voice-chip" id="voiceJobBtn">🎙️ Speak details</button></span>
+          <textarea name="description" rows="4" required placeholder="Describe the work, timing, tools/materials, and any important details..."></textarea>
+        </label>
+        <button class="btn btn-primary btn-full" type="submit">Publish job →</button>
+        <p class="form-hint">Jobs are saved locally in this browser session and immediately appear in Find Jobs &amp; Smart Recommendations.</p>
+      </form>
+    </section>
+
+    <section class="view container page-view narrow" id="view-register">
+      <div class="page-heading">
+        <div>
+          <span class="eyebrow" data-i18n="reg_eyebrow">Get your digital identity</span>
+          <h1 data-i18n="reg_title">Create your worker profile</h1>
+          <p data-i18n="reg_desc">Generate your unique Worker ID, QR Pehchaan Card, and showcase your real completed work.</p>
+        </div>
+      </div>
+      <form id="workerForm" class="form-card">
+        <div class="form-row">
+          <label>Full name<input name="name" required placeholder="Your name"></label>
+          <label>Phone number<input name="phone" required type="tel" pattern="[0-9+() -]{8,16}" placeholder="+91 98765 43210"></label>
+        </div>
+        <div class="form-row">
+          <label>Profession
+            <select name="profession" required>
+              <option value="">Choose your skill</option>
+              <option>Electrician</option>
+              <option>Plumber</option>
+              <option>Carpenter</option>
+              <option>Painter</option>
+              <option>Mason</option>
+              <option>Welder</option>
+              <option>Furniture Craftsman</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>Experience (years)<input name="experience" type="number" min="0" max="60" required placeholder="e.g. 5"></label>
+        </div>
+        <label>Skills &amp; specialisations (comma separated)<input name="skills" required placeholder="House wiring, inverter setup, MCB repairs"></label>
+        <div class="form-row">
+          <label>Location<input name="location" required placeholder="City / area (e.g. Pune, Kothrud)"></label>
+          <label>Availability
+            <select name="availability">
+              <option>Available</option>
+              <option>Weekends only</option>
+              <option>Busy</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-row">
+          <label>Preferred work type
+            <select name="workType">
+              <option>Daily Wage &amp; Contracts</option>
+              <option>Project Contract</option>
+              <option>Daily Wage</option>
+              <option>Emergency Repairs</option>
+            </select>
+          </label>
+          <label>Daily / starting rate (₹)
+            <input name="rate" type="number" min="0" placeholder="e.g. 900">
+          </label>
+        </div>
+        <label>
+          <span class="label-inline">About your work <button type="button" class="voice-chip" id="voiceAboutBtn">🎙️ Voice onboarding</button></span>
+          <textarea name="about" rows="3" placeholder="Tell customers about your experience, tools, and work quality..."></textarea>
+        </label>
+        <div class="form-subcard">
+          <strong>Add your first showcase project (optional)</strong>
+          <div class="form-row">
+            <label>Project title<input name="projectTitle" placeholder="e.g. 3BHK Full Modular Wiring"></label>
+            <label>Project category<input name="projectCategory" placeholder="e.g. Residential Electrical"></label>
+          </div>
+          <label>Project photo upload (or paste URL below)
+            <input name="photoFile" id="regPhotoFile" type="file" accept="image/*">
+          </label>
+          <label>Or portfolio image URL<input name="photo" type="url" placeholder="https://..."></label>
+        </div>
+        <button class="btn btn-primary btn-full" type="submit">Create my worker identity &amp; QR ID →</button>
+        <p class="form-hint">Images uploaded from your device are compressed and stored locally for this hackathon prototype.</p>
+      </form>
+    </section>
+
+    <section class="view container page-view" id="view-dashboard">
+      <div class="page-heading">
+        <div>
+          <span class="eyebrow" data-i18n="dash_eyebrow">Your KAAM-SETU space</span>
+          <h1 data-i18n="dash_title">Dashboard</h1>
+          <p data-i18n="dash_desc">Manage your digital identity, before-and-after portfolio, job applications, and hiring activity.</p>
+        </div>
+      </div>
+      <div id="dashboardContent"></div>
+    </section>
+
+    <section class="view container page-view narrow" id="view-profile">
+      <button class="back-link" data-view="workers">← Back to workers</button>
+      <div id="profileDetail"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <a class="brand footer-brand" href="#" data-view="home">
+        <span class="brand-mark">K</span>
+        <span>KAAM<span class="brand-accent">-SETU</span><small>Every skill matters</small></span>
+      </a>
+      <p>Har Hunar Ki Pehchaan. Har Worker Ko Kaam. · Making every skill visible.</p>
+      <span>© 2026 KAAM-SETU · PromptWars × HackAegis</span>
+    </div>
+  </footer>
+
+  <dialog id="authDialog" class="modal">
+    <form method="dialog" class="modal-close"><button aria-label="Close">×</button></form>
+    <span class="eyebrow">Welcome to KAAM-SETU</span>
+    <h2>Continue as a demo user</h2>
+    <p>Switch between a Worker or Customer / Contractor session to test profiles, portfolios, job applications, and verification.</p>
+    <div class="demo-personas">
+      <button type="button" class="persona-chip" data-persona-name="Ramesh Patil" data-persona-role="worker" data-persona-id="KS-MH-1042">👷 Ramesh Patil (Electrician)</button>
+      <button type="button" class="persona-chip" data-persona-name="Ananya Deshmukh" data-persona-role="customer">🏠 Ananya Deshmukh (Customer)</button>
+    </div>
+    <form id="loginForm" class="stack-form">
+      <label>Your name<input name="name" required placeholder="Enter your name"></label>
+      <label>Continue as
+        <select name="role">
+          <option value="customer">Customer / Contractor</option>
+          <option value="worker">Worker</option>
+        </select>
+      </label>
+      <button class="btn btn-primary btn-full">Continue →</button>
+    </form>
+    <button id="logoutButton" class="text-button">Log out</button>
+  </dialog>
+
+  <dialog id="qrDialog" class="modal qr-modal">
+    <form method="dialog" class="modal-close"><button aria-label="Close">×</button></form>
+    <span class="eyebrow">KAAM-SETU Pehchaan Card</span>
+    <h2 id="qrName">Worker QR</h2>
+    <div id="idCardPreview" class="id-card-preview">
+      <div class="id-card-top">
+        <span class="id-brand">KAAM-SETU · PEHCHAAN</span>
+        <span id="qrWorkerId" class="id-code">KS-0000</span>
+      </div>
+      <div class="id-card-body">
+        <div id="qrcode"></div>
+        <div class="id-card-meta">
+          <strong id="qrCardTitle">Worker Name</strong>
+          <span id="qrCardSub">Profession · Location</span>
+          <span id="qrCardVerify" class="verified">✓ Verified Profile</span>
+        </div>
+      </div>
+    </div>
+    <p>Scan this QR code to inspect this worker's verified portfolio, skills, and customer ratings.</p>
+    <div class="modal-actions-row">
+      <button class="btn btn-outline" id="copyProfile" type="button">Copy profile link</button>
+      <button class="btn btn-primary" id="printIdCard" type="button">Print ID Card</button>
+    </div>
+  </dialog>
+
+  <dialog id="enquiryDialog" class="modal">
+    <form method="dialog" class="modal-close"><button aria-label="Close">×</button></form>
+    <span class="eyebrow">Direct Hiring Enquiry</span>
+    <h2 id="enquiryTitle">Contact Worker</h2>
+    <p id="enquirySubtitle">Send your requirement directly to this worker.</p>
+    <form id="enquiryForm" class="stack-form">
+      <input type="hidden" name="workerId">
+      <label>Your name<input name="senderName" required placeholder="Your name"></label>
+      <label>Phone number<input name="senderPhone" required placeholder="+91 98..."></label>
+      <label>Work requirement &amp; location<textarea name="message" rows="3" required placeholder="Describe the task, area, and preferred date..."></textarea></label>
+      <button class="btn btn-primary btn-full" type="submit">Send enquiry →</button>
+    </form>
+  </dialog>
+
+  <dialog id="compareDialog" class="modal modal-wide">
+    <form method="dialog" class="modal-close"><button aria-label="Close">×</button></form>
+    <span class="eyebrow">Side-by-side Evaluation</span>
+    <h2>Compare Workers</h2>
+    <div id="compareTableWrap" class="compare-table-wrap"></div>
+  </dialog>
+
+  <dialog id="ratingDialog" class="modal">
+    <form method="dialog" class="modal-close"><button aria-label="Close">×</button></form>
+    <span class="eyebrow">Trust &amp; Work Verification</span>
+    <h2 id="ratingTitle">Verify &amp; Rate Work</h2>
+    <p>Confirm completed work and share honest feedback to build this worker's verified reputation.</p>
+    <form id="ratingForm" class="stack-form">
+      <input type="hidden" name="workerId">
+      <input type="hidden" name="jobId">
+      <label>Rating
+        <select name="stars" required>
+          <option value="5">★★★★★ 5 — Excellent work &amp; punctual</option>
+          <option value="4">★★★★☆ 4 — Good quality work</option>
+          <option value="3">★★★☆☆ 3 — Satisfactory</option>
+          <option value="2">★★☆☆☆ 2 — Needs improvement</option>
+        </select>
+      </label>
+      <label>Your review<textarea name="comment" rows="3" required placeholder="How was the work quality, punctuality, and pricing?"></textarea></label>
+      <button class="btn btn-primary btn-full" type="submit">Submit verified review →</button>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>
